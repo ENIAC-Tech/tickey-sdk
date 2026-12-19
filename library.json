@@ -1,0 +1,44 @@
+{
+  "name": "TICKEY",
+  "version": "0.1.0",
+  "description": "SDK for genuine TICKEY hardware only. Buttons, display, graphics, fonts, NFC, power and external NAND. See LICENSE, LICENSE-PANEL.txt and THIRD_PARTY_NOTICES.txt.",
+  "authors": [
+    {
+      "name": "ENIAC TECHNOLOGY LIMITED",
+      "url": "https://www.eniacelec.com/products/tickey",
+      "maintainer": true
+    }
+  ],
+  "homepage": "https://www.eniacelec.com/products/tickey",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ENIAC-Tech/tickey-sdk.git"
+  },
+  "frameworks": [
+    "arduino"
+  ],
+  "platforms": [
+    "espressif32"
+  ],
+  "build": {
+    "extraScript": "platformio-build.py"
+  },
+  "export": {
+    "include": [
+      "src",
+      "extras",
+      "examples",
+      "docs",
+      "LICENSE",
+      "LICENSE-PANEL.txt",
+      "THIRD_PARTY_NOTICES.txt",
+      "NOTICE",
+      "README.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "library.json",
+      "library.properties",
+      "platformio-build.py"
+    ]
+  }
+}
