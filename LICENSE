@@ -1,0 +1,59 @@
+TICKEY SDK License
+Version 1.1
+Copyright 2026 ENIAC TECHNOLOGY LIMITED. All rights reserved.
+
+1. Scope
+
+ENIAC TECHNOLOGY LIMITED ("Licensor") grants this license for its original
+TICKEY SDK source code, examples, tests, build tools and documentation
+("SDK"). Genuine TICKEY devices are devices made by or for the Licensor
+and sold or supplied as TICKEY products.
+
+2. Permissions
+
+Subject to these terms, you may read, copy, modify, compile and distribute
+the SDK, in source or binary form, solely to develop, support and run
+software for genuine TICKEY devices. This includes personal, educational
+and commercial projects, and distribution of free or paid applications.
+
+You may use development computers, build servers and automated tests to
+develop and verify software for genuine TICKEY devices. You may reproduce
+the included product photographs only as part of the SDK documentation.
+
+3. Hardware restriction
+
+This restriction applies to the Licensor's original material defined in
+Section 1, including that material in modified versions. You may not use,
+adapt, port, deploy or distribute it for use on third-party target hardware.
+This restriction includes clones, compatible boards, other
+ESP32-S3 products and third-party display controllers. Replacing the
+display driver or removing a hardware check does not lift this restriction.
+
+4. Redistribution
+
+Keep this license and the applicable copyright and attribution notices
+with copies of the SDK. Clearly identify modifications you distribute.
+Distribute the Licensor's original material only under these terms. For
+compiled applications, include this license and applicable notices in
+the distribution or accompanying documentation. THIRD_PARTY_NOTICES.txt
+contains the notices for bundled dependencies. You may choose separate terms
+for your own independent code. You may not grant others broader rights
+to the SDK than you receive here.
+
+5. Separate materials
+
+The display driver binaries are governed by LICENSE-PANEL.txt. Third-party
+software and fonts retain their own licenses. The hardware restriction
+and redistribution conditions in Sections 3 and 4 do not apply to these
+third-party materials. You may obtain, use, modify and distribute them
+separately as their respective licenses allow. No trademark rights are
+granted.
+
+6. Warranty and liability
+
+The SDK is provided as is, without express or implied warranties, including
+merchantability, fitness for a particular purpose and non-infringement.
+To the extent permitted by law, the Licensor is not liable for damages
+arising from use of or inability to use the SDK. Nothing in these terms
+limits rights or liabilities that applicable law does not allow to be
+excluded.

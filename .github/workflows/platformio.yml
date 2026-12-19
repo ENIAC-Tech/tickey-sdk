@@ -1,0 +1,27 @@
+name: PlatformIO SDK compatibility
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio==6.2.0 click==8.1.8
+      - run: python tools/arduino_package.py --output work/arduino
+      - run: pio run -d examples/platformio/hello
+      - run: pio run -d examples/platformio/external_flash
+      - run: pio run -d examples/platformio/factory-test
+      - name: Build a copy of the packaged starter
+        run: |
+          mv work/arduino work/TICKEY
+          cp -R work/TICKEY/examples/starter work/starter
+          pio run -d work/starter

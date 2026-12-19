@@ -1,0 +1,15 @@
+[
+  "nand.c",
+  "dhara_glue.c",
+  "nand_impl_wrap.c",
+  "nand_impl.c",
+  "nand_diag_api.c",
+  "spi_nand_flash_test_helpers.c",
+  "spi_nand_oper.c",
+  "devices/nand_winbond.c",
+  "devices/nand_gigadevice.c",
+  "devices/nand_alliance.c",
+  "devices/nand_micron.c",
+  "devices/nand_zetta.c",
+  "devices/nand_xtx.c"
+]

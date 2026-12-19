@@ -1,0 +1,39 @@
+name: Arduino SDK compatibility
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.5.1
+      - run: python tools/arduino_package.py --output work/arduino
+      - name: Install pinned ESP32 core
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.2.1 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile the display and button example
+        run: arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,USBMode=hwcdc,CDCOnBoot=cdc --library work/arduino --build-path work/arduino-build examples/arduino/HelloTickey
+      - name: Compile external NAND example
+        run: arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,USBMode=hwcdc,CDCOnBoot=cdc --library work/arduino --build-path work/storage-build examples/arduino/ExternalFlash
+      - name: Compile factory-test
+        run: arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=default_8MB --library work/arduino --build-path work/factory-build examples/arduino/factory-test
+      - name: Build a copy of the packaged starter
+        run: |
+          cp -R work/arduino/examples/starter work/starter
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,USBMode=hwcdc,CDCOnBoot=cdc --library work/arduino --build-path work/starter-build work/starter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arduino-sdk-and-example
+          path: |
+            work/arduino
+            work/arduino-build/*.bin
+            work/factory-build/*.bin

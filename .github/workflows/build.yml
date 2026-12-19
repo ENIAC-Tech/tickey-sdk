@@ -1,0 +1,51 @@
+name: SDK build
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  idf:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: ['5.4.4', '6.0.1']
+    steps:
+      - name: Prepare space for the ESP-IDF image
+        if: runner.environment == 'github-hosted'
+        run: |
+          df -h /
+          sudo rm -rf -- /usr/local/lib/android
+          df -h /
+      - uses: actions/checkout@v4
+        with:
+          path: tickey-sdk
+          persist-credentials: false
+      - name: Build with the bundled panel archive
+        shell: bash
+        run: |
+          # Pull here because a job container is downloaded before any cleanup step.
+          docker run --rm -i --tmpfs /idf-work:rw,exec,size=2g \
+            --env CCACHE_DIR=/idf-work/ccache \
+            --volume "$GITHUB_WORKSPACE:/workspace" --workdir /workspace \
+            "espressif/idf:v${{ matrix.idf }}" bash -eo pipefail -s <<'BUILD'
+          cp -R tickey-sdk/examples/starter starter
+          for project in tickey-sdk/examples/idf/{hello,external_flash,factory-test} starter; do
+            example="${project##*/}"
+            build="/idf-work/$example"
+            idf.py -C "$project" -B "$build" set-target esp32s3
+            idf.py -C "$project" -B "$build" build
+            # Only the linked images need to survive outside the temporary mount.
+            mkdir -p "artifacts/$example"
+            cp "$build"/*.bin "$build"/*.elf "artifacts/$example/"
+          done
+          BUILD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idf-${{ matrix.idf }}-smoke
+          if-no-files-found: error
+          path: artifacts/

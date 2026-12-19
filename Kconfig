@@ -1,0 +1,6 @@
+menu "TICKEY storage"
+config NAND_FLASH_ENABLE_BDL
+    bool "Use IDF 6 block device API for external NAND"
+    depends on IDF_INIT_VERSION >= "6.0"
+    default y
+endmenu

@@ -1,0 +1,12 @@
+build/
+work/
+dist/
+.pio/
+managed_components/
+__pycache__/
+*.pem
+*.key
+build*/
+sdkconfig
+sdkconfig.old
+.pytest_cache/

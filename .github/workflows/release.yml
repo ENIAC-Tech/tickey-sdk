@@ -1,0 +1,133 @@
+name: SDK distribution
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install registry tools
+        run: |
+          python -m venv "$RUNNER_TEMP/idf"
+          "$RUNNER_TEMP/idf/bin/pip" install idf-component-manager==3.0.2
+          pip install platformio==6.2.0 click==8.1.8
+      - name: Pack the ESP-IDF component
+        run: |
+          python tools/package.py --flat --output work/sdk.zip
+          python -m zipfile -e work/sdk.zip work/component
+          mkdir dist
+          "$RUNNER_TEMP/idf/bin/compote" component pack --project-dir work/component --name tickey --dest-dir "$PWD/dist"
+      - name: Pack Arduino and PlatformIO libraries
+        run: |
+          python tools/arduino_package.py --output work/TICKEY
+          (cd work && zip -qr ../dist/TICKEY-Arduino.zip TICKEY)
+          pio pkg pack work/TICKEY --output "$PWD/dist/tickey-pio.tar.gz"
+      - name: Verify all three distributions
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then args=(--tag "$GITHUB_REF_NAME"); fi
+          version=$(python tools/release_gate.py dist "${args[@]}")
+          echo "SDK_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Test Library Manager tag in a local Git repository
+        run: |
+          git init -q --bare "$RUNNER_TEMP/index.git"
+          bash tools/arduino_tag.sh work/TICKEY "$RUNNER_TEMP/index.git"
+          git --git-dir="$RUNNER_TEMP/index.git" show "arduino-v$SDK_VERSION:library.properties" | grep -Fx "version=$SDK_VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tickey-sdk
+          path: |
+            dist/*.tgz
+            dist/*.tar.gz
+            dist/*.zip
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  tests:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/tests.yml
+  idf:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/build.yml
+  arduino:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/arduino.yml
+  platformio:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/platformio.yml
+
+  release:
+    needs: [package, tests, idf, arduino, platformio]
+    if: >-
+      github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+      github.repository == 'ENIAC-Tech/tickey-sdk' && github.event.repository.visibility == 'public' &&
+      vars.SDK_PUBLISH_ENABLED == 'true' &&
+      (vars.TICKEY_HARDWARE_VERIFIED == 'true' || vars.SDK_APPROVED_SHA == github.sha)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Publishing $GITHUB_REF_NAME"
+
+  registry:
+    needs: release
+    environment: sdk-publishing
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [esp, platformio]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tickey-sdk
+          path: dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.target == 'esp'
+        run: pip install idf-component-manager==3.0.2
+      - if: matrix.target == 'esp'
+        name: Upload ESP Component Registry archive
+        env:
+          IDF_COMPONENT_API_TOKEN: ${{ secrets.IDF_COMPONENT_API_TOKEN }}
+        run: |
+          test -n "$IDF_COMPONENT_API_TOKEN"
+          compote component upload --namespace eniac --name tickey --archive "dist/tickey_${GITHUB_REF_NAME#v}.tgz"
+      - if: matrix.target == 'platformio'
+        run: pip install platformio==6.2.0 click==8.1.8
+      - if: matrix.target == 'platformio'
+        name: Upload PlatformIO library
+        env:
+          PLATFORMIO_AUTH_TOKEN: ${{ secrets.PLATFORMIO_AUTH_TOKEN }}
+        run: |
+          test -n "$PLATFORMIO_AUTH_TOKEN"
+          pio pkg publish --owner eniac --type library --no-interactive dist/tickey-pio.tar.gz
+
+  arduino-index:
+    needs: release
+    environment: sdk-publishing
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tickey-sdk
+          path: dist
+      - name: Push the Library Manager tag
+        run: |
+          unzip -q dist/TICKEY-Arduino.zip -d work
+          bash tools/arduino_tag.sh work/TICKEY origin

@@ -1,0 +1,31 @@
+TICKEY SDK
+Copyright 2026 ENIAC TECHNOLOGY LIMITED
+
+The TICKEY SDK License applies to ENIAC's original SDK material. The
+TICKEY Display Driver Binary License applies to libtickey_panel.a and
+all embedded data. Both licenses restrict use to genuine TICKEY
+devices. Third-party components remain under their own licenses.
+
+THIRD_PARTY_NOTICES.txt contains the attribution and license texts for
+the bundled libraries. Include the applicable notices and license texts
+with redistributed software or its documentation.
+
+LovyanGFX 1.2.20 includes its original bitmap font collection and
+font readers for ESP32-S3. TICKEY integrates a FreeType loader for
+additional fonts. The SDK license does not grant separate rights to
+third-party fonts. See THIRD_PARTY_NOTICES.txt and the individual
+notices in the font directories.
+
+Portions of this software are copyright © 1996-2026 The FreeType Project
+(https://freetype.org). All rights reserved. This software is based in
+part on the work of the FreeType Team. FreeType 2.14.3 is provided under
+the FreeType License. This build uses a subset of the upstream modules,
+custom configuration headers and an ESP32 memory and file interface.
+
+External storage uses spi_nand_flash (mikkeldamsgaard and Espressif),
+Dhara (Daniel Beer) and FatFs (ChaN). ENIAC modified spi_nand_flash to
+support additional device IDs, adapt cache reads, manage Dhara caches
+and propagate initialization failures.
+
+Product images © 2026 ENIAC TECHNOLOGY LIMITED.
+https://www.eniacelec.com/products/tickey

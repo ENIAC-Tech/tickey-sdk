@@ -1,0 +1,48 @@
+TICKEY Display Driver Binary License
+Version 1.1
+Copyright 2026 ENIAC TECHNOLOGY LIMITED. All rights reserved.
+
+1. Scope
+
+This license covers the compiled libtickey_panel.a libraries distributed
+with the TICKEY SDK, including copies in Arduino and PlatformIO packages.
+ENIAC TECHNOLOGY LIMITED owns the TICKEY driver and its embedded data.
+The permissions below apply to those materials as distributed
+in the compiled library.
+
+2. Permitted use
+
+You may download, copy and link the unmodified library into free or
+paid software solely for genuine TICKEY devices made by or for
+ENIAC TECHNOLOGY LIMITED. You may build, link and test that software on
+development computers.
+You may distribute the resulting programs for use only on those devices.
+
+You may redistribute the unmodified library as part of the TICKEY SDK,
+including SDK packages for ESP-IDF, Arduino and PlatformIO, with the
+corresponding manifest, this license and all original notices.
+For applications containing the library, include this license and the
+copyright notice in the application distribution or its documentation.
+
+3. Restrictions
+
+You may not run, port, adapt or distribute the library for any third-party
+hardware, including clones, compatible boards and other ESP32-S3 devices.
+No permission is granted to extract, modify or reuse any embedded data
+separately from the library, or to remove ownership
+notices. These terms do not restrict rights that applicable law makes
+non-waivable.
+
+4. Ownership
+
+This license grants no rights to driver source code or trademarks.
+Third-party materials remain subject to their respective licenses.
+This license does not limit rights granted under those licenses.
+The SDK source is governed separately by the TICKEY SDK License.
+
+5. Warranty and liability
+
+The library is supplied as is, without warranty. To the extent allowed by
+applicable law, ENIAC TECHNOLOGY LIMITED disclaims liability for damages
+arising from use of or inability to use the library. Mandatory rights
+under applicable law remain unaffected.

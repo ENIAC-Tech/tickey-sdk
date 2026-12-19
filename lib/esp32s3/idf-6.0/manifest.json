@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "abi": 1,
+  "target": "esp32s3",
+  "idf_version": "6.0.1",
+  "driver_release": "1.1.0",
+  "signing_tier": "production",
+  "archive_sha256": "e068525f48181bb65f92d2df2be43e07d274d253971466eedb65f88277ada463",
+  "freertos_hz": 1000,
+  "spiram": true
+}

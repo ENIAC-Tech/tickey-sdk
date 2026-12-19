@@ -1,0 +1,6 @@
+version: "0.1.0"
+description: "Display, buttons, NFC, power and storage for genuine TICKEY devices only"
+url: "https://www.eniacelec.com/products/tickey"
+targets: [esp32s3]
+dependencies:
+  idf: ">=5.4.0,<6.1.0"
