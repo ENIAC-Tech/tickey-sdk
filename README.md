@@ -8,11 +8,19 @@ Build C++ applications for the [TICKEY](https://www.eniacelec.com/products/ticke
 color e-paper display. Draw on a 480 × 720 portrait canvas, handle three buttons,
 share an NFC link, read battery voltage and store files on devices with external NAND.
 
-**For genuine TICKEY devices only.** You can inspect, modify and redistribute
-the SDK for TICKEY projects, including commercial applications. The restriction
-applies to ENIAC's original code, modified copies of that code and the
-display driver. Third-party libraries retain their own licenses. See the
-[SDK license](LICENSE) and [display driver license](LICENSE-PANEL.txt).
+**For genuine TICKEY devices only.** This SDK is source-available. You can
+inspect, modify and redistribute it for TICKEY projects, including commercial
+applications. The hardware limit also covers modified copies and the display
+driver. Third-party libraries and fonts keep their own licenses. You choose
+the terms for your independent application code.
+
+**Before opening the project in a coding assistant**, check the model and
+where the tool sends files. Under Section 3A of the [SDK license](LICENSE)
+and [driver license](LICENSE-PANEL.txt), do not give Anthropic, its
+representatives, its systems or its models (including Claude) access to
+ENIAC's covered material, even through another provider. You can use
+Claude Code with a non-Anthropic model if no excluded recipient can access
+that material. See the [configuration examples](docs/ai-development.md#check-the-model-and-recipients).
 
 ## Start an application
 

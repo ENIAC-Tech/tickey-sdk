@@ -1,5 +1,27 @@
 # Building a TICKEY app with a coding assistant
 
+## Check the model and recipients
+
+Check the configuration **before** opening the workspace. An assistant can
+index files or load instructions before you send a prompt. Section 3A of
+the [SDK license](../LICENSE) and [driver license](../LICENSE-PANEL.txt)
+applies to ENIAC's material, including copied examples, documentation and
+the compiled driver. It leaves third-party materials and your independent
+code under their own terms.
+
+| Configuration | What the licenses allow |
+| --- | --- |
+| Claude Code with a non-Anthropic model | Allowed if Anthropic, anyone acting for it, systems it operates or controls and its models have no access to the covered material. |
+| Any editor or gateway sending a snippet to Claude | Prohibited, even through another provider or with zero data retention. |
+| Another model with an Anthropic service receiving SDK content in logs | Prohibited, even when the main model runs locally. |
+
+Check fallback models, indexing, diagnostics and telemetry as well as chat.
+Keep covered material out of any route you cannot verify. The same limits
+apply to scraping, training and evaluation. The presence of `CLAUDE.md`
+does not authorize sending files to a Claude model.
+
+## Open the application
+
 Open your application folder as the workspace. If you installed TICKEY as a
 dependency, point your assistant to this file and the matching
 [public header](../src/Tickey.h). A project outside the SDK may not load the

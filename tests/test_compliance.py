@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -7,8 +8,42 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from arduino_package import write_metadata  # noqa: E402
 from compliance import check_fonts, check_licenses, check_notices  # noqa: E402
 from package import collect, require_distribution_licenses  # noqa: E402
+from release_gate import sdk_version  # noqa: E402
+
+
+def test_sdk_and_driver_carry_the_same_model_restrictions():
+    notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    sections = []
+    for name in ("LICENSE", "LICENSE-PANEL.txt"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        title, version = text.splitlines()[:2]
+        assert version == "Version 1.2"
+        assert f"{title} v1.2 ({name})" in notice
+        start = text.index("3A. Anthropic and model use")
+        end = text.index("\n4. ", start)
+        sections.append(" ".join(text[start:end].split()))
+    assert sections[0] == sections[1]
+    assert "any Claude model, regardless of its host" in sections[0]
+    assert "Claude Code or another client with a non-Anthropic model" in sections[0]
+
+
+def test_registry_descriptions_identify_the_licenses(tmp_path):
+    manifest = (ROOT / "idf_component.yml").read_text(encoding="utf-8")
+    write_metadata(tmp_path, sdk_version(manifest))
+    properties = (tmp_path / "library.properties").read_text(encoding="utf-8")
+    metadata = json.loads((tmp_path / "library.json").read_bytes())
+    for description in (
+        next(line for line in manifest.splitlines() if line.startswith("description:")),
+        next(line for line in properties.splitlines() if line.startswith("paragraph=")),
+        metadata["description"],
+    ):
+        assert "Section 3A limits access by Anthropic and its models" in description
+        assert "including Claude" in description
+        assert re.search(r"\bLICENSE\b(?!-)", description)
+        assert "LICENSE-PANEL.txt" in description
 
 
 def test_locked_sdk_sources():

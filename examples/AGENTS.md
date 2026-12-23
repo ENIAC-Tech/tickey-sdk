@@ -1,5 +1,8 @@
 # TICKEY examples
 
+The [model and recipient restrictions](../docs/ai-development.md#check-the-model-and-recipients)
+also apply to ENIAC's examples when copied into another project.
+
 Use [starter](starter/README.md) for a new application. Keep it portable when
 copied out of the SDK. Its [local instructions](starter/AGENTS.md) explain the
 three build entry points.

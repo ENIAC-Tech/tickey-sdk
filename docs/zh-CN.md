@@ -6,13 +6,17 @@
 
 用这套 C++ 库可以在 TICKEY 上画图、读取三个实体按键、设置 NFC 网址、查看电池电压，也可以在配有外置 NAND 的设备上使用文件系统。
 
-**仅限正版 TICKEY 设备使用。** 你可以为正版 TICKEY 阅读、修改和分发 SDK，开发免费或付费应用。禁止将 SDK 原创代码、修改版或屏幕驱动用于第三方硬件，包括兼容板和仿制设备。
+**仅限正版 TICKEY 设备使用。** 本 SDK 采用源码可用许可。你可以为正版 TICKEY 阅读、修改和分发 SDK，开发免费或付费应用。禁止将 SDK 原创代码、修改版或屏幕驱动用于第三方硬件，包括兼容板和仿制设备。
 
-第三方库及字体遵循各自的许可。详见 [SDK 许可](../LICENSE)和[屏幕驱动许可](../LICENSE-PANEL.txt)。
+第三方库及字体遵循各自的许可。你可以自行决定独立编写的应用代码采用什么许可。
 
 ## 用 AI 开发应用
 
-把 [starter](../examples/starter/README.md) 整个目录复制到工作区，再用编辑器打开这个目录。示例用上下键调整计数，返回键清零。目录自带 `AGENTS.md` 和 `CLAUDE.md`，可直接在项目里让编程助手修改 [App.h](../examples/starter/App.h)。
+**打开项目前，先检查模型和数据去向。** 根据 [SDK 许可](../LICENSE)与[屏幕驱动许可](../LICENSE-PANEL.txt)第 3A 条，不得让 Anthropic、代表其行事的人或机构、其运营或控制的系统，以及包括 Claude 在内的 Anthropic 模型读取或使用 ENIAC 受限材料。通过第三方转发、抓取、训练、评估或使用不留存数据的服务也受此限制。
+
+可以用 Claude Code 等客户端连接非 Anthropic 模型，前提是上述接收方均无法接触受限材料。请同时检查自动索引、备用模型、日志和遥测。即使只复制了示例，也要检查这些设置。
+
+把 [starter](../examples/starter/README.md) 整个目录复制到工作区，再用编辑器打开这个目录。示例用上下键调整计数，返回键清零。目录自带 `AGENTS.md` 和 `CLAUDE.md`，供符合上述条件的编程助手修改 [App.h](../examples/starter/App.h) 时参考。
 
 已有项目可以直接参考 [AI 开发指南](ai-development.md)、[硬件说明](hardware.md)和[故障排查](troubleshooting.md)。修改 SDK 本身时，请先读[仓库开发说明](../AGENTS.md)。
 

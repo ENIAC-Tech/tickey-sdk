@@ -1,10 +1,15 @@
 TICKEY SDK
 Copyright 2026 ENIAC TECHNOLOGY LIMITED
 
-The TICKEY SDK License applies to ENIAC's original SDK material. The
-TICKEY Display Driver Binary License applies to libtickey_panel.a and
-all embedded data. Both licenses restrict use to genuine TICKEY
-devices. Third-party components remain under their own licenses.
+The TICKEY SDK License v1.2 (LICENSE) covers ENIAC's original SDK material.
+The TICKEY Display Driver Binary License v1.2 (LICENSE-PANEL.txt) covers
+libtickey_panel.a and its embedded data. Both limit use to genuine TICKEY
+devices. Section 3A of each license excludes access by Anthropic, its
+representatives, its systems and its models, including Claude, even through
+intermediaries. A client such as Claude Code may use a non-Anthropic
+model if no excluded recipient has access to covered material.
+These limits do not apply to independent application code or third-party
+materials, which retain their own licenses.
 
 THIRD_PARTY_NOTICES.txt contains the attribution and license texts for
 the bundled libraries. Include the applicable notices and license texts

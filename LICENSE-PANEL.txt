@@ -1,22 +1,26 @@
 TICKEY Display Driver Binary License
-Version 1.1
+Version 1.2
 Copyright 2026 ENIAC TECHNOLOGY LIMITED. All rights reserved.
 
 1. Scope
 
 This license covers the compiled libtickey_panel.a libraries distributed
 with the TICKEY SDK, including copies in Arduino and PlatformIO packages.
-ENIAC TECHNOLOGY LIMITED owns the TICKEY driver and its embedded data.
-The permissions below apply to those materials as distributed
-in the compiled library.
+ENIAC TECHNOLOGY LIMITED ("Licensor") owns the TICKEY driver and its
+embedded data. The permissions below apply to those materials as
+distributed in the compiled library.
+
+For Section 3A, "Covered Material" means only the Licensor's own driver
+and embedded data, in whole or in part, including those portions in linked
+programs, to the extent the Licensor can license them on these terms.
 
 2. Permitted use
 
-You may download, copy and link the unmodified library into free or
-paid software solely for genuine TICKEY devices made by or for
-ENIAC TECHNOLOGY LIMITED. You may build, link and test that software on
-development computers.
-You may distribute the resulting programs for use only on those devices.
+Subject to these terms, you may download, copy and link the unmodified
+library into free or paid software solely for genuine TICKEY devices
+made by or for ENIAC TECHNOLOGY LIMITED. You may build, link and test
+that software on development computers. You may distribute the resulting
+programs for use only on those devices.
 
 You may redistribute the unmodified library as part of the TICKEY SDK,
 including SDK packages for ESP-IDF, Arduino and PlatformIO, with the
@@ -32,6 +36,35 @@ No permission is granted to extract, modify or reuse any embedded data
 separately from the library, or to remove ownership
 notices. These terms do not restrict rights that applicable law makes
 non-waivable.
+
+3A. Anthropic and model use
+
+This license grants no rights to Anthropic, PBC ("Anthropic"). It also
+grants no rights to others when acting for or at the direction of Anthropic.
+
+You may not provide Covered Material to any of the following, or allow
+them to access or use it, directly or through an intermediary:
+
+- Anthropic or anyone acting for it as described above,
+- any service or system Anthropic operates or controls, or
+- any Anthropic model, including any Claude model, regardless of its host.
+
+This includes reading, copying, crawling, scraping, indexing, inference,
+code generation and review. You may not use Covered Material to train,
+fine-tune, distill, test or evaluate any Anthropic model. These limits
+apply even if the service retains no data.
+
+Ordinary public distribution under this license does not by itself
+constitute providing material to any of the above.
+
+Supplying the client software alone does not constitute control.
+You may use Claude Code or another client with a non-Anthropic model if
+no excluded party, system or model receives, accesses or processes
+Covered Material.
+
+This section does not restrict independent code or third-party materials.
+It does not revoke rights previously granted under an earlier license or
+limit uses that applicable law permits without the Licensor's permission.
 
 4. Ownership
 

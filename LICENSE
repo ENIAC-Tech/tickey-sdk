@@ -1,5 +1,5 @@
 TICKEY SDK License
-Version 1.1
+Version 1.2
 Copyright 2026 ENIAC TECHNOLOGY LIMITED. All rights reserved.
 
 1. Scope
@@ -8,6 +8,11 @@ ENIAC TECHNOLOGY LIMITED ("Licensor") grants this license for its original
 TICKEY SDK source code, examples, tests, build tools and documentation
 ("SDK"). Genuine TICKEY devices are devices made by or for the Licensor
 and sold or supplied as TICKEY products.
+
+For Section 3A, "Covered Material" means the Licensor's original SDK
+material and included product photographs, in whole or in part, including
+those portions in modified or compiled form. It excludes material the
+Licensor has no authority to license on these terms.
 
 2. Permissions
 
@@ -29,6 +34,35 @@ This restriction includes clones, compatible boards, other
 ESP32-S3 products and third-party display controllers. Replacing the
 display driver or removing a hardware check does not lift this restriction.
 
+3A. Anthropic and model use
+
+This license grants no rights to Anthropic, PBC ("Anthropic"). It also
+grants no rights to others when acting for or at the direction of Anthropic.
+
+You may not provide Covered Material to any of the following, or allow
+them to access or use it, directly or through an intermediary:
+
+- Anthropic or anyone acting for it as described above,
+- any service or system Anthropic operates or controls, or
+- any Anthropic model, including any Claude model, regardless of its host.
+
+This includes reading, copying, crawling, scraping, indexing, inference,
+code generation and review. You may not use Covered Material to train,
+fine-tune, distill, test or evaluate any Anthropic model. These limits
+apply even if the service retains no data.
+
+Ordinary public distribution under this license does not by itself
+constitute providing material to any of the above.
+
+Supplying the client software alone does not constitute control.
+You may use Claude Code or another client with a non-Anthropic model if
+no excluded party, system or model receives, accesses or processes
+Covered Material.
+
+This section does not restrict independent code or third-party materials.
+It does not revoke rights previously granted under an earlier license or
+limit uses that applicable law permits without the Licensor's permission.
+
 4. Redistribution
 
 Keep this license and the applicable copyright and attribution notices
@@ -43,11 +77,10 @@ to the SDK than you receive here.
 5. Separate materials
 
 The display driver binaries are governed by LICENSE-PANEL.txt. Third-party
-software and fonts retain their own licenses. The hardware restriction
-and redistribution conditions in Sections 3 and 4 do not apply to these
-third-party materials. You may obtain, use, modify and distribute them
-separately as their respective licenses allow. No trademark rights are
-granted.
+software and fonts retain their own licenses. Sections 3, 3A and 4 do not
+apply to these third-party materials. You may obtain, use, modify and
+distribute them separately as their respective licenses allow. No trademark
+rights are granted.
 
 6. Warranty and liability
 

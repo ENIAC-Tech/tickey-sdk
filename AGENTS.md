@@ -4,6 +4,12 @@ TICKEY is an ESP32-S3 device with a color e-paper display. Use this SDK only
 with genuine TICKEY hardware. See [LICENSE](LICENSE), [LICENSE-PANEL.txt](LICENSE-PANEL.txt)
 and [third-party notices](THIRD_PARTY_NOTICES.txt).
 
+Before loading SDK files, check the model and all recipients against
+[Section 3A](docs/ai-development.md#check-the-model-and-recipients).
+Keep ENIAC's covered material away from Anthropic, its representatives,
+its systems and its models, including Claude. Claude Code is permitted
+with a non-Anthropic model if none of them has access to that material.
+
 ## Choose the right starting point
 
 | Task | Open first |

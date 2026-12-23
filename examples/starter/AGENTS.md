@@ -1,5 +1,12 @@
 # TICKEY counter application
 
+Section 3A of the TICKEY licenses applies to ENIAC's example code even
+when copied. Do not send covered material to Anthropic, anyone acting
+for it, its systems or its models, including Claude, even via a proxy.
+Claude Code may use a non-Anthropic model if none of those recipients
+has access, including through logs or indexing. Your independent code
+remains yours.
+
 This folder is a standalone project for genuine TICKEY hardware. Keep the
 folder name `starter` for Arduino, or rename `starter.ino` to match the folder.
 Read [README.md](README.md) for the layout and exact build commands.

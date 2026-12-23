@@ -1,5 +1,9 @@
 # TICKEY counter
 
+Before opening this example in a coding assistant, check the model and
+data routing described in [AGENTS.md](AGENTS.md). Copying the folder
+does not change the license on ENIAC's example code.
+
 Copy this entire folder into a workspace. Keep [App.h](App.h), both entry
 points, the build files and the [project instructions](AGENTS.md) together.
 Pick one of the following layouts. Run commands from the copied `starter` folder.

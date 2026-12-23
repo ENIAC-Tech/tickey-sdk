@@ -25,7 +25,11 @@ PRODUCT_URL = "https://www.eniacelec.com/products/tickey"
 REPOSITORY = "https://github.com/ENIAC-Tech/tickey-sdk"
 AUTHOR = "ENIAC TECHNOLOGY LIMITED"
 SUMMARY = "SDK for genuine TICKEY hardware only."
-DESCRIPTION = "Buttons, display, graphics, fonts, NFC, power and external NAND."
+DESCRIPTION = (
+    "Buttons, display, graphics, fonts, NFC, power and external NAND. "
+    "Section 3A limits access by Anthropic and its models, including Claude. "
+    "See LICENSE, LICENSE-PANEL.txt and THIRD_PARTY_NOTICES.txt."
+)
 
 
 def copy_sources(source, destination, **options):
@@ -180,7 +184,7 @@ def rewrite_links(output, page):
 def write_metadata(output, version):
     (output / "library.properties").write_text(
         f"name=TICKEY\nversion={version}\nauthor={AUTHOR}\nmaintainer={AUTHOR}\n"
-        f"sentence={SUMMARY}\nparagraph={DESCRIPTION} See LICENSE, LICENSE-PANEL.txt and THIRD_PARTY_NOTICES.txt.\n"
+        f"sentence={SUMMARY}\nparagraph={DESCRIPTION}\n"
         f"category=Device Control\nurl={PRODUCT_URL}\narchitectures=esp32\n"
         "includes=Tickey.h\nprecompiled=true\nldflags=-ltickey_panel\n",
         encoding="utf-8",
@@ -191,7 +195,7 @@ def write_metadata(output, version):
             {
                 "name": "TICKEY",
                 "version": version,
-                "description": f"{SUMMARY} {DESCRIPTION} See LICENSE, LICENSE-PANEL.txt and THIRD_PARTY_NOTICES.txt.",
+                "description": f"{SUMMARY} {DESCRIPTION}",
                 "authors": [{"name": AUTHOR, "url": PRODUCT_URL, "maintainer": True}],
                 "homepage": PRODUCT_URL,
                 "repository": {"type": "git", "url": f"{REPOSITORY}.git"},
